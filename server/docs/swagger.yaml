@@ -1,0 +1,1504 @@
+definitions:
+  ds.Book:
+    properties:
+      authors:
+        items:
+          $ref: '#/definitions/ds.BookAuthor'
+        type: array
+      cover_file_id:
+        type: string
+      created_at:
+        type: string
+      description:
+        type: string
+      homepage:
+        type: string
+      id:
+        type: string
+      owner:
+        type: string
+      preview_file_id:
+        type: string
+      public_id:
+        type: string
+      published_at:
+        type: string
+      release_date:
+        type: string
+      status:
+        $ref: '#/definitions/ds.EntityStatus'
+      summary:
+        type: string
+      title:
+        type: string
+      topics:
+        items:
+          $ref: '#/definitions/ds.Topic'
+        type: array
+      updated_at:
+        type: string
+      visibility:
+        $ref: '#/definitions/ds.EntityVisibility'
+    type: object
+  ds.BookAuthor:
+    properties:
+      link:
+        type: string
+      name:
+        type: string
+    type: object
+  ds.EntityChangeRequest:
+    properties:
+      created_at:
+        type: string
+      diff:
+        additionalProperties: {}
+        description: Diff contains the proposed changes.
+        type: object
+      entity_id:
+        type: string
+      entity_public_id:
+        type: string
+      entity_title:
+        type: string
+      entity_type:
+        $ref: '#/definitions/ds.EntityType'
+      id:
+        type: string
+      message:
+        type: string
+      review_note:
+        type: string
+      reviewed_at:
+        type: string
+      reviewer_id:
+        type: string
+      revision:
+        type: integer
+      status:
+        $ref: '#/definitions/ds.EntityChangeStatus'
+      updated_at:
+        type: string
+      user_id:
+        type: string
+      username:
+        description: props needed to be returned from filter action
+        type: string
+    type: object
+  ds.EntityChangeStatus:
+    enum:
+    - pending
+    - committed
+    - rejected
+    type: string
+    x-enum-varnames:
+    - EntityChangePending
+    - EntityChangeCommitted
+    - EntityChangeRejected
+  ds.EntityStatus:
+    enum:
+    - review
+    - approved
+    - rejected
+    type: string
+    x-enum-varnames:
+    - EntityStatusUnderReview
+    - EntityStatusApproved
+    - EntityStatusRejected
+  ds.EntityType:
+    enum:
+    - book
+    - page
+    type: string
+    x-enum-varnames:
+    - EntityTypeBook
+    - EntityTypePage
+  ds.EntityVisibility:
+    enum:
+    - public
+    - private
+    - unlisted
+    type: string
+    x-enum-varnames:
+    - EntityVisibilityPublic
+    - EntityVisibilityPrivate
+    - EntityVisibilityUnlisted
+  ds.File:
+    properties:
+      created_at:
+        type: string
+      id:
+        type: string
+      mime_type:
+        type: string
+      name:
+        type: string
+      owner_id:
+        type: string
+      purpose:
+        $ref: '#/definitions/ds.FilePurpose'
+      size:
+        type: integer
+      type:
+        $ref: '#/definitions/file.Type'
+    type: object
+  ds.FilePurpose:
+    enum:
+    - book-cover
+    type: string
+    x-enum-varnames:
+    - FilePurposeBookCover
+  ds.Topic:
+    properties:
+      created_at:
+        type: string
+      deleted_at:
+        type: string
+      description:
+        type: string
+      entity_type:
+        $ref: '#/definitions/ds.EntityType'
+      id:
+        type: string
+      name:
+        type: string
+      public_id:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  file.Type:
+    enum:
+    - other
+    - image
+    - video
+    type: string
+    x-enum-varnames:
+    - TypeOther
+    - TypeImage
+    - TypeVideo
+  handler.Error:
+    properties:
+      code:
+        type: integer
+      error:
+        type: string
+      errors:
+        items:
+          type: string
+        type: array
+      input_errors:
+        additionalProperties:
+          type: string
+        type: object
+    type: object
+  prop.Type:
+    enum:
+    - unknown
+    - string
+    - text
+    - markdown
+    - url
+    - image
+    - list
+    type: string
+    x-enum-varnames:
+    - Unknown
+    - String
+    - Text
+    - Markdown
+    - URL
+    - Image
+    - List
+  request.ChangePassword:
+    properties:
+      new_password:
+        type: string
+      old_password:
+        type: string
+    type: object
+  request.ChangeUsername:
+    properties:
+      password:
+        type: string
+      username:
+        type: string
+    type: object
+  request.ConfirmEmail:
+    properties:
+      code:
+        type: string
+    type: object
+  request.CreateBook:
+    properties:
+      authors:
+        items:
+          $ref: '#/definitions/ds.BookAuthor'
+        type: array
+      cover_file_id:
+        type: string
+      description:
+        type: string
+      homepage:
+        type: string
+      release_date:
+        type: string
+      summary:
+        type: string
+      title:
+        type: string
+      topics:
+        items:
+          type: string
+        type: array
+    type: object
+  request.DeleteUser:
+    properties:
+      password:
+        type: string
+    type: object
+  request.EmailChangeRequest:
+    properties:
+      email:
+        type: string
+    type: object
+  request.PasswordReset:
+    properties:
+      password:
+        type: string
+      token:
+        type: string
+    type: object
+  request.PasswordResetRequest:
+    properties:
+      email:
+        type: string
+    type: object
+  request.RejectBook:
+    properties:
+      note:
+        type: string
+    type: object
+  request.UpdateBook:
+    properties:
+      authors:
+        items:
+          $ref: '#/definitions/ds.BookAuthor'
+        type: array
+      cover_file_id:
+        type: string
+      description:
+        type: string
+      homepage:
+        type: string
+      release_date:
+        type: string
+      summary:
+        type: string
+      title:
+        type: string
+      topics:
+        items:
+          type: string
+        type: array
+    type: object
+  request.UpdatePage:
+    properties:
+      content:
+        type: string
+      public_id:
+        type: string
+      title:
+        type: string
+    type: object
+  request.UserSignIn:
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+    type: object
+  request.UserSignUp:
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+      username:
+        type: string
+    type: object
+  response.ChangeRequestDiff:
+    properties:
+      diff:
+        items:
+          $ref: '#/definitions/service.ChangeDiff'
+        type: array
+    type: object
+  response.EventLog:
+    properties:
+      date:
+        type: string
+      has_changes:
+        type: boolean
+      id:
+        type: string
+      message:
+        type: string
+    type: object
+  response.EventLogChanges:
+    properties:
+      changes: {}
+    type: object
+  response.FilterBooks:
+    properties:
+      count:
+        type: integer
+      data:
+        items:
+          $ref: '#/definitions/ds.Book'
+        type: array
+    type: object
+  response.FilterChangeRequests:
+    properties:
+      count:
+        type: integer
+      data:
+        items:
+          $ref: '#/definitions/ds.EntityChangeRequest'
+        type: array
+    type: object
+  response.FilterEventLogs:
+    properties:
+      count:
+        type: integer
+      data:
+        items:
+          $ref: '#/definitions/response.EventLog'
+        type: array
+    type: object
+  response.FilterTopics:
+    properties:
+      count:
+        type: integer
+      data:
+        items:
+          $ref: '#/definitions/ds.Topic'
+        type: array
+    type: object
+  response.Status:
+    properties:
+      success:
+        type: boolean
+    type: object
+  response.UserSignIn:
+    properties:
+      id:
+        type: string
+      token:
+        type: string
+      username:
+        type: string
+    type: object
+  service.ChangeDiff:
+    properties:
+      current: {}
+      diff:
+        type: string
+      key:
+        type: string
+      proposed: {}
+      type:
+        $ref: '#/definitions/prop.Type'
+    type: object
+  service.EntityChange:
+    properties:
+      data:
+        additionalProperties: {}
+        type: object
+      id:
+        type: string
+      revision:
+        type: integer
+      revision_date:
+        type: string
+    type: object
+  service.SearchBookType:
+    enum:
+    - book
+    - author
+    - topic
+    type: string
+    x-enum-varnames:
+    - SearchBookTypeBook
+    - SearchBookTypeAuthor
+    - SearchBookTypeTopic
+  service.SearchBooksResult:
+    properties:
+      name:
+        type: string
+      type:
+        $ref: '#/definitions/service.SearchBookType'
+      url:
+        type: string
+    type: object
+info:
+  contact: {}
+paths:
+  /books/:
+    get:
+      consumes:
+      - application/json
+      operationId: FilterBooks
+      parameters:
+      - in: query
+        name: author
+        type: string
+      - in: query
+        name: page
+        type: integer
+      - in: query
+        name: per_page
+        type: integer
+      - collectionFormat: csv
+        in: query
+        items:
+          enum:
+          - review
+          - approved
+          - rejected
+          type: string
+        name: s
+        type: array
+      - in: query
+        name: search
+        type: string
+      - collectionFormat: csv
+        in: query
+        items:
+          type: string
+        name: topics
+        type: array
+      - collectionFormat: csv
+        in: query
+        items:
+          enum:
+          - public
+          - private
+          - unlisted
+          type: string
+        name: v
+        type: array
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.FilterBooks'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.Error'
+      security:
+      - ApiKeyAuth: []
+      summary: Filter books
+      tags:
+      - books
+    post:
+      consumes:
+      - application/json
+      operationId: CreateBook
+      parameters:
+      - description: Request body
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/request.CreateBook'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/ds.Book'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.Error'
+      security:
+      - ApiKeyAuth: []
+      summary: Create a new book
+      tags:
+      - books
+  /books/{id}/:
+    delete:
+      consumes:
+      - application/json
+      operationId: DeleteBook
+      parameters:
+      - description: Book ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Status'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.Error'
+      security:
+      - ApiKeyAuth: []
+      summary: Delete book
+      tags:
+      - books
+    get:
+      consumes:
+      - application/json
+      operationId: GetBook
+      parameters:
+      - description: Book ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/ds.Book'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.Error'
+      security:
+      - ApiKeyAuth: []
+      summary: Get book
+      tags:
+      - books
+    put:
+      consumes:
+      - application/json
+      operationId: UpdateBook
+      parameters:
+      - description: Book ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Request body
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/request.UpdateBook'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/ds.EntityChangeRequest'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.Error'
+      security:
+      - ApiKeyAuth: []
+      summary: Update book
+      tags:
+      - books
+  /books/{id}/approve/:
+    put:
+      consumes:
+      - application/json
+      operationId: ApproveNewBook
+      parameters:
+      - description: Book ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Status'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.Error'
+      security:
+      - ApiKeyAuth: []
+      summary: Approve new book
+      tags:
+      - books
+  /books/{id}/edit/:
+    get:
+      consumes:
+      - application/json
+      operationId: GetBookEditState
+      parameters:
+      - description: Book ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/service.EntityChange'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.Error'
+      security:
+      - ApiKeyAuth: []
+      summary: Get book for editing
+      tags:
+      - books
+  /books/{id}/reject/:
+    put:
+      consumes:
+      - application/json
+      operationId: RejectNewBook
+      parameters:
+      - description: Book ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Request body
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/request.RejectBook'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/response.Status'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.Error'
+      security:
+      - ApiKeyAuth: []
+      summary: Reject new book
+      tags:
+      - books
+  /books/search/:
+    get:
+      operationId: SearchBooks
+      parameters:
+      - description: Search query
+        in: query
+        name: search
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              items:
+                $ref: '#/definitions/service.SearchBooksResult'
+              type: array
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.Error'
+      summary: Search books
+      tags:
+      - books
+  /change-requests/:
+    get:
+      consumes:
+      - application/json
+      operationId: FilterChangeRequests
+      parameters:
+      - in: query
+        name: page
+        type: integer
+      - in: query
+        name: per_page
+        type: integer
+      - enum:
+        - pending
+        - committed
+        - rejected
+        in: query
+        name: status
+        type: string
+        x-enum-varnames:
+        - EntityChangePending
+        - EntityChangeCommitted
+        - EntityChangeRejected
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.FilterChangeRequests'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.Error'
+      security:
+      - ApiKeyAuth: []
+      summary: Get change requests
+      tags:
+      - change-requests
+  /change-requests/{id}/diff/:
+    get:
+      consumes:
+      - application/json
+      operationId: GetChangeRequestDiff
+      parameters:
+      - description: Change request ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.ChangeRequestDiff'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.Error'
+      security:
+      - ApiKeyAuth: []
+      summary: Get change requests diff for review
+      tags:
+      - change-requests
+    put:
+      consumes:
+      - application/json
+      operationId: RejectChangeRequest
+      parameters:
+      - description: Request body
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/request.RejectBook'
+      - description: Change request ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/service.ChangeDiff'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.Error'
+      security:
+      - ApiKeyAuth: []
+      summary: Reject a pending change request
+      tags:
+      - change-requests
+  /event-logs/:
+    get:
+      consumes:
+      - application/json
+      operationId: EventLogChanges
+      parameters:
+      - description: Event log ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.EventLogChanges'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.Error'
+      security:
+      - ApiKeyAuth: []
+      summary: Get changes in an event log
+      tags:
+      - event-logs
+  /files/:
+    post:
+      consumes:
+      - multipart/form-data
+      operationId: UploadFile
+      parameters:
+      - description: File
+        in: body
+        name: file
+        required: true
+        schema:
+          items:
+            type: integer
+          type: array
+      - description: File purpose
+        in: body
+        name: purpose
+        required: true
+        schema:
+          type: string
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/response.Status'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.Error'
+      security:
+      - ApiKeyAuth: []
+      summary: Upload file
+      tags:
+      - files
+  /files/{id}/:
+    delete:
+      consumes:
+      - application/json
+      operationId: DeleteFile
+      parameters:
+      - description: File ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Status'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.Error'
+      security:
+      - ApiKeyAuth: []
+      summary: Delete file
+      tags:
+      - files
+    get:
+      consumes:
+      - application/json
+      operationId: GetFileMetadata
+      parameters:
+      - description: File ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/ds.File'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.Error'
+      security:
+      - ApiKeyAuth: []
+      summary: Get file metadata
+      tags:
+      - files
+  /pages/{id}/:
+    put:
+      consumes:
+      - application/json
+      operationId: UpdatePage
+      parameters:
+      - description: Page ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Request body
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/request.UpdatePage'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/ds.EntityChangeRequest'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.Error'
+      security:
+      - ApiKeyAuth: []
+      summary: Update page
+      tags:
+      - pages
+  /pages/{id}/edit/:
+    get:
+      consumes:
+      - application/json
+      operationId: GetPageEditState
+      parameters:
+      - description: Page ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/service.EntityChange'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.Error'
+      security:
+      - ApiKeyAuth: []
+      summary: Get page for editing
+      tags:
+      - books
+  /topics/:
+    get:
+      consumes:
+      - application/json
+      operationId: FilterTopics
+      parameters:
+      - in: query
+        name: page
+        type: integer
+      - in: query
+        name: per_page
+        type: integer
+      - enum:
+        - book
+        - page
+        in: query
+        name: type
+        type: string
+        x-enum-varnames:
+        - EntityTypeBook
+        - EntityTypePage
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.FilterTopics'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.Error'
+      security:
+      - ApiKeyAuth: []
+      summary: Filter topics
+      tags:
+      - topics
+  /users/:
+    delete:
+      consumes:
+      - application/json
+      operationId: DeleteUser
+      parameters:
+      - description: Password
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/request.DeleteUser'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Status'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "422":
+          description: Validation error or incorrect password
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.Error'
+      security:
+      - ApiKeyAuth: []
+      summary: Delete user account
+      tags:
+      - users
+  /users/confirm-email/:
+    post:
+      consumes:
+      - application/json
+      operationId: SendEmailConfirmationCode
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Status'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.Error'
+      security:
+      - ApiKeyAuth: []
+      summary: SendE email confirmation code
+      tags:
+      - users
+  /users/email/:
+    post:
+      consumes:
+      - application/json
+      operationId: EmailChangeConfirm
+      parameters:
+      - description: Old and new passwords
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/request.EmailChangeRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Status'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "422":
+          description: Validation error
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.Error'
+      security:
+      - ApiKeyAuth: []
+      summary: Confirm changing user email
+      tags:
+      - users
+  /users/password-reset-request/:
+    post:
+      consumes:
+      - application/json
+      operationId: PasswordResetRequest
+      parameters:
+      - description: Request body
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/request.PasswordResetRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Status'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.Error'
+      security:
+      - ApiKeyAuth: []
+      summary: Initiate password reset
+      tags:
+      - users
+  /users/password-reset/:
+    post:
+      consumes:
+      - application/json
+      operationId: PasswordResetConfirm
+      parameters:
+      - description: Request body
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/request.PasswordReset'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Status'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.Error'
+      security:
+      - ApiKeyAuth: []
+      summary: Password reset
+      tags:
+      - users
+  /users/password/:
+    post:
+      consumes:
+      - application/json
+      operationId: ChangePassword
+      parameters:
+      - description: Old and new passwords
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/request.ChangePassword'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Status'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "422":
+          description: Validation error or incorrect old password
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.Error'
+      security:
+      - ApiKeyAuth: []
+      summary: Change user password
+      tags:
+      - users
+  /users/sign-in/:
+    post:
+      consumes:
+      - application/json
+      operationId: UserSignIn
+      parameters:
+      - description: Request body
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/request.UserSignIn'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.UserSignIn'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.Error'
+      security:
+      - ApiKeyAuth: []
+      summary: User auth
+      tags:
+      - users
+  /users/sign-out/:
+    post:
+      operationId: UserSignOut
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Status'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.Error'
+      security:
+      - ApiKeyAuth: []
+      summary: Logout
+      tags:
+      - users
+  /users/sign-up/:
+    post:
+      consumes:
+      - application/json
+      operationId: UserSignUp
+      parameters:
+      - description: Request body
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/request.UserSignUp'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.UserSignIn'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.Error'
+      security:
+      - ApiKeyAuth: []
+      summary: User registration
+      tags:
+      - users
+  /users/username/:
+    post:
+      consumes:
+      - application/json
+      operationId: ChangeUsername
+      parameters:
+      - description: New username and password
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/request.ChangeUsername'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Status'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "422":
+          description: Validation error or incorrect password
+          schema:
+            $ref: '#/definitions/handler.Error'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.Error'
+      security:
+      - ApiKeyAuth: []
+      summary: Change username
+      tags:
+      - users
+swagger: "2.0"

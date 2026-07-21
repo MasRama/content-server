@@ -1,0 +1,67 @@
+package page
+
+import . "github.com/goplease-game/content-server/frontend/component"
+
+templ ChangeEmailForm() {
+<script src="/assets/http_helpers.js"></script>
+<script src="/assets/form_helpers.js"></script>
+<script>
+    const CHANGE_EMAIL_DEFAULTS = {
+        email: '',
+    }
+
+    function changeEmailForm() {
+        return {
+            ...FormHelpers.makeForm({
+                defaults: CHANGE_EMAIL_DEFAULTS,
+                submit: async function () {
+                    const { resp, data } = await HTTP.postJSON('/api/users/email/', this.form)
+
+                    if (data?.success === true || resp.status === 200) {
+                        this.success = true
+                        return
+                    }
+
+                    if (data?.error) this.error = data.error
+                    FormHelpers.applyInputErrors(this.errors, data?.input_errors)
+                },
+            }),
+        }
+    }
+</script>
+
+<div>
+    <h1 class="text-3xl pb-4">Change email</h1>
+    <div class="bg-base-100 w-full max-w-sm shadow-md">
+        <div class="card-body">
+            @Form("changeEmailForm") {
+            <p class="text-red-500" x-text="error" x-show="error !== ''"></p>
+
+            <div role="alert" class="alert alert-success" x-show="success" x-cloak>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none"
+                     viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span>A confirmation link has been sent to your new email address.</span>
+            </div>
+
+            <div x-show="!success">
+                <p>We'll send a confirmation link to your new email address.</p>
+                <fieldset class="fieldset">
+                    @Input(InputParams{
+                    ID: "email",
+                    Label: "New e-mail",
+                    Model: "form.email",
+                    ErrorModel: "errors.email",
+                    })
+                    <div class="p-2">
+                        @SubmitButton("Submit")
+                    </div>
+                </fieldset>
+            </div>
+            }
+        </div>
+    </div>
+</div>
+}

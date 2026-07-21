@@ -1,0 +1,116 @@
+package service
+
+import (
+	"context"
+	"errors"
+	"fmt"
+
+	"github.com/goplease-game/content-server/app"
+	"github.com/goplease-game/content-server/app/ds"
+	"github.com/goplease-game/content-server/app/repo"
+	"github.com/goplease-game/content-server/test/factory/random"
+)
+
+var (
+	// ErrInvalidEntityStatus is returned when an unsupported or unknown
+	// entity status value is encountered.
+	ErrInvalidEntityStatus = errors.New("invalid entity status")
+
+	// ErrInvalidEntityType is returned when an unsupported or unknown
+	// entity type value is encountered.
+	ErrInvalidEntityType = errors.New("invalid entity type")
+)
+
+// CreateEntity validates and creates a new entity in the database.
+func (s *Service) CreateEntity(ctx context.Context, e *ds.Entity) error {
+	ctx, span := s.tracer.Start(ctx, "CreateEntity")
+	defer span.End()
+
+	user := ds.UserFromContext(ctx)
+	if user == nil {
+		return app.ErrUnauthorized()
+	}
+
+	e.SetPublicID()
+
+resolvePublicID:
+	existing, err := s.db.GetEntityByPublicID(ctx, e.PublicID, e.Type)
+	if existing != nil {
+		e.PublicID += "-" + random.String(5) //nolint:mnd
+		goto resolvePublicID
+	}
+	if errors.Is(err, repo.ErrEntityNotFound) {
+		err = nil
+	}
+	if err != nil {
+		return err
+	}
+
+	// resolve visibility
+	e.Status = ds.EntityStatusUnderReview
+	// for admins and private entities set status to approved
+	if user.IsAdmin || e.Visibility.Is(ds.EntityVisibilityPrivate) {
+		e.Status = ds.EntityStatusApproved
+	}
+
+	err = ValidateCreate(e)
+	if err != nil {
+		return err
+	}
+
+	err = s.db.CreateEntity(ctx, e)
+	if err != nil {
+		return err
+	}
+
+	return s.LogEntityCreated(ctx, e)
+}
+
+// ChangeEntityStatus updates the status of the given entity.
+func (s *Service) ChangeEntityStatus(ctx context.Context, entityID ds.ID, status ds.EntityStatus) error {
+	ctx, span := s.tracer.Start(ctx, "ChangeEntityStatus")
+	defer span.End()
+
+	if !status.Valid() {
+		return fmt.Errorf("%w: %s", ErrInvalidEntityStatus, status)
+	}
+
+	return s.db.ChangeEntityStatus(ctx, entityID, status)
+}
+
+// ApplyChangesToEntity applies approved changes to an entity's editable fields.
+func (s *Service) ApplyChangesToEntity(ctx context.Context, e *ds.Entity, changes map[string]any) (err error) {
+	ctx, span := s.tracer.Start(ctx, "ApplyChangesToEntity")
+	defer span.End()
+
+	// TODO do a proper update (delete deleted and insert new)
+	if topicsAny, ok := changes["topics"]; ok {
+		topics, err := app.StringSliceFromAny(topicsAny)
+		if err != nil {
+			return err
+		}
+
+		err = s.ReplaceTopicsUsingPublicIDs(ctx, e, topics)
+		if err != nil {
+			return err
+		}
+
+		// topics is an external model
+		delete(changes, "topics")
+	}
+
+	if len(changes) == 0 {
+		return nil
+	}
+
+	err = s.db.ApplyChangesToEntity(ctx, e.ID, changes)
+	return
+}
+
+// GetEntityByID retrieves an Entity by its ID from the database.
+func (s *Service) GetEntityByID(ctx context.Context, id ds.ID) (*ds.Entity, error) {
+	ctx, span := s.tracer.Start(ctx, "GetEntityByID")
+	defer span.End()
+
+	return s.db.GetEntityByID(ctx, id)
+}
