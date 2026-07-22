@@ -279,7 +279,7 @@ func (b *filterBuilder) dtRange(column string, dt *ds.FilterDT) *filterBuilder {
 		b.qb = b.qb.Where(column+" < ?", dt.To)
 	}
 	if dt.From != nil {
-		b.qb = b.qb.Where(column+" > ?", dt.From)
+		b.qb = b.qb.Where(column+" >= ?", dt.From)
 	}
 
 	return b

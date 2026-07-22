@@ -37,6 +37,8 @@ type ConfigT struct {
 		LogQueries bool   `yaml:"log_queries"`
 	} `yaml:"db"`
 
+	GameServerAuthToken string `yaml:"game_server_auth_token"`
+
 	Tracing struct {
 		Enabled bool `yaml:"enabled"`
 		// uptrace | log

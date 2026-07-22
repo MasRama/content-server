@@ -2,14 +2,23 @@ CREATE TABLE users
 (
     id              UUID PRIMARY KEY NOT NULL,
     username        TEXT UNIQUE      NOT NULL,
-    email           TEXT UNIQUE      NOT NULL,
-    password        TEXT             NOT NULL,
+    email           TEXT UNIQUE,
+    password        TEXT,
+    is_guest        BOOL             NOT NULL DEFAULT FALSE,
     email_confirmed BOOL,
-        created_at      TIMESTAMPTZ      NOT NULL,
+    created_at      TIMESTAMPTZ      NOT NULL,
     updated_at      TIMESTAMPTZ,
     deleted_at      TIMESTAMPTZ,
-    cleaned_at TIMESTAMPTZ
+    cleaned_at      TIMESTAMPTZ,
+
+    CONSTRAINT user_guest_or_credentials CHECK (
+        (is_guest = TRUE AND password IS NULL AND email IS NULL)
+            OR
+        (is_guest = FALSE AND email IS NOT NULL AND password IS NOT NULL)
+        )
 );
+
+CREATE INDEX idx_users_guest_cleanup ON users (updated_at) WHERE is_guest = TRUE AND deleted_at IS NULL;
 
 CREATE TABLE email_confirmations
 (
@@ -164,5 +173,14 @@ CREATE TABLE entity_topics
     topic_id  uuid NOT NULL REFERENCES topics (id),
 
     CONSTRAINT entity_topics_pk PRIMARY KEY (entity_id, topic_id)
+);
+
+CREATE TABLE game_scores
+(
+    id         uuid PRIMARY KEY NOT NULL,
+    user_id    UUID REFERENCES users (id),
+    round      INT              NOT NULL,
+    score      INT              NOT NULL,
+    created_at TIMESTAMPTZ      NOT NULL
 );
 

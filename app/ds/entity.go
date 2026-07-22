@@ -123,8 +123,7 @@ func (e *Entity) SetPublicID() {
 
 // ViewURL returns the public-facing URL path for viewing the entity.
 func (e *Entity) ViewURL() string {
-	switch e.Type {
-	case EntityTypePage:
+	if e.Type == EntityTypePage {
 		return "/" + e.PublicID
 	}
 

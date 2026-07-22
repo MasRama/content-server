@@ -32,6 +32,7 @@ type RequestArgs struct {
 	body         any
 	bodyReader   io.Reader
 	authToken    string
+	bearerToken  string
 	headers      Headers
 	bindResponse any
 	assertStatus int
@@ -80,6 +81,9 @@ func makeRequest(t *testing.T, r RequestArgs) *httptest.ResponseRecorder {
 
 	if token != "" {
 		req.AddCookie(handler.NewSessionCookie(token))
+	}
+	if r.bearerToken != "" {
+		req.Header.Set("Authorization", "Bearer "+r.bearerToken)
 	}
 
 	w := httptest.NewRecorder()

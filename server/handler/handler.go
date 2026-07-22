@@ -628,6 +628,15 @@ func GetSessionFromCookie(r *http.Request) string {
 	return ""
 }
 
+// GetAuthToken extracts the token from the Authorization header,
+// stripping the "Bearer " prefix if present. Returns an empty string
+// if the header is missing.
+func GetAuthToken(r *http.Request) string {
+	auth := r.Header.Get("Authorization")
+
+	return strings.TrimPrefix(auth, "Bearer ")
+}
+
 type ctxKey int
 
 const ctxServeJSON ctxKey = iota

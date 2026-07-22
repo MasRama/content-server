@@ -2,7 +2,11 @@ package endpoint
 
 // PublicAPIEndpoints registers all publicly accessible API routes.
 func (r *Router) PublicAPIEndpoints() {
+	r.GameServerAPIEndpoints()
+
 	r.GET("status/", r.handler.ServerStatus)
+
+	r.GET("leaderboard/{type}/", r.handler.Leaderboard)
 
 	// users
 	r.Group("users").
