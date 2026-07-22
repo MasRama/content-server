@@ -21,6 +21,7 @@ type User struct {
 	ID             ID         `json:"id"`
 	Username       string     `json:"username"`
 	Email          string     `json:"email"`
+	IsGuest        bool       `json:"-"`
 	EmailConfirmed bool       `json:"-"`
 	Password       string     `json:"-"`
 	CreatedAt      time.Time  `json:"-"`
